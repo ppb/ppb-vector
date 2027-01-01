@@ -179,6 +179,9 @@ class Vector:
         return Vector(self.x if x is None else x,
                       self.y if y is None else y)
 
+    # Keep copy.replace() consistent with update(), including its None defaults.
+    __replace__ = update
+
     @staticmethod
     def _unpack(value: VectorLike) -> Tuple[float, float]:
         if isinstance(value, Vector):
